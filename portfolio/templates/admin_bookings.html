@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预约记录 - 后台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <h2>{{ config.hero.title }}</h2>
+                <p>管理后台</p>
+            </div>
+            <nav class="admin-nav">
+                <a href="/admin" class="admin-nav-item">概览</a>
+                <a href="/admin/albums" class="admin-nav-item">作品管理</a>
+                <a href="/admin/bookings" class="admin-nav-item active">预约记录</a>
+                <a href="/admin/settings" class="admin-nav-item">网站设置</a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="/" target="_blank">查看前台</a>
+                <a href="/admin/logout">退出登录</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h1>预约记录 <span class="count-badge">{{ bookings | length }}</span></h1>
+            </header>
+
+            <div class="admin-content">
+                {% if bookings %}
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>称呼</th>
+                            <th>微信</th>
+                            <th>拍摄类型</th>
+                            <th>城市</th>
+                            <th>预算</th>
+                            <th>提交时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in bookings %}
+                        <tr>
+                            <td><strong>{{ b.name }}</strong></td>
+                            <td>{{ b.wechat }}</td>
+                            <td>{{ b.shoot_type }}</td>
+                            <td>{{ b.city or '-' }}</td>
+                            <td>{{ b.budget or '-' }}</td>
+                            <td>{{ b.created_at[:10] }}</td>
+                            <td><a href="/admin/bookings/{{ b.id }}" class="btn btn-sm btn-text">详情</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="empty-state">
+                    <p>暂无预约记录</p>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

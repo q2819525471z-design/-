@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if album %}编辑{% else %}新建{% endif %}作品集 - 后台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <h2>{{ config.hero.title }}</h2>
+                <p>管理后台</p>
+            </div>
+            <nav class="admin-nav">
+                <a href="/admin" class="admin-nav-item">概览</a>
+                <a href="/admin/albums" class="admin-nav-item active">作品管理</a>
+                <a href="/admin/bookings" class="admin-nav-item">预约记录</a>
+                <a href="/admin/settings" class="admin-nav-item">网站设置</a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="/" target="_blank">查看前台</a>
+                <a href="/admin/logout">退出登录</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h1>{% if album %}编辑作品集{% else %}新建作品集{% endif %}</h1>
+                <a href="/admin/albums" class="btn btn-outline">&larr; 返回</a>
+            </header>
+
+            <div class="admin-content">
+                {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST" enctype="multipart/form-data" class="admin-form">
+                    <div class="form-section">
+                        <h3>基本信息</h3>
+
+                        <div class="form-group">
+                            <label for="title">标题</label>
+                            <input type="text" id="title" name="title" value="{{ album.title if album else (form_data.title if form_data else '') }}" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">分类</label>
+                                <select id="category" name="category" required>
+                                    <option value="">选择分类</option>
+                                    {% for cat in categories %}
+                                    {% set selected = (album and album.category == cat) or (form_data and form_data.get('category') == cat) %}
+                                    <option value="{{ cat }}" {% if selected %}selected{% endif %}>{{ cat }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date">拍摄日期</label>
+                                <input type="date" id="date" name="date" value="{{ album.date if album else '' }}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">简介</label>
+                            <textarea id="description" name="description" rows="4" placeholder="出镜、妆造、场地等信息...">{{ album.description if album else '' }}</textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tags">标签（逗号分隔）</label>
+                            <input type="text" id="tags" name="tags" value="{% if album %}{{ album.tags | join(', ') }}{% endif %}" placeholder="例如: 崩铁, 流萤, 外景">
+                        </div>
+
+                        <div class="form-group form-check">
+                            <label class="check-label">
+                                <input type="checkbox" name="is_featured" {% if album and album.is_featured %}checked{% endif %}>
+                                首页推荐
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>封面图</h3>
+                        {% if album and album.cover %}
+                        <div class="current-image">
+                            <img src="/static/photos/thumbs/{{ album.cover }}" alt="当前封面">
+                            <span>当前封面</span>
+                        </div>
+                        {% endif %}
+                        <div class="form-group">
+                            <label for="cover">{% if album %}替换封面{% else %}上传封面{% endif %} (JPG/PNG/WebP, 最大10MB)</label>
+                            <input type="file" id="cover" name="cover" accept=".jpg,.jpeg,.png,.webp" {% if not album %}required{% endif %}>
+                            <div class="image-preview" id="coverPreview"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>作品图片</h3>
+
+                        {% if album and album.images %}
+                        <div class="current-images">
+                            <p>已上传 {{ album.images | length }} 张图片：</p>
+                            <div class="current-images-grid">
+                                {% for img in album.images %}
+                                <div class="current-image-item">
+                                    <img src="/static/photos/thumbs/{{ img.filename }}" alt="{{ img.title or '' }}">
+                                    <label class="check-label">
+                                        <input type="checkbox" name="delete_images" value="{{ loop.index0 }}">
+                                        删除
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="form-group">
+                            <label for="works">追加作品图片 (可多选)</label>
+                            <input type="file" id="works" name="works" accept=".jpg,.jpeg,.png,.webp" multiple>
+                            <div class="image-preview-multi" id="worksPreview"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存</button>
+                        <a href="/admin/albums" class="btn btn-outline">取消</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

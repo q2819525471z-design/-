@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站设置 - 后台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <h2>{{ config.hero.title }}</h2>
+                <p>管理后台</p>
+            </div>
+            <nav class="admin-nav">
+                <a href="/admin" class="admin-nav-item">概览</a>
+                <a href="/admin/albums" class="admin-nav-item">作品管理</a>
+                <a href="/admin/bookings" class="admin-nav-item">预约记录</a>
+                <a href="/admin/settings" class="admin-nav-item active">网站设置</a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="/" target="_blank">查看前台</a>
+                <a href="/admin/logout">退出登录</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h1>网站设置</h1>
+            </header>
+
+            <div class="admin-content">
+                <form method="POST" action="/admin/settings" class="admin-form">
+                    <div class="form-section">
+                        <h3>首页 Hero</h3>
+                        <div class="form-group">
+                            <label for="hero_title">主标题</label>
+                            <input type="text" id="hero_title" name="hero_title" value="{{ config.hero.title }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="hero_subtitle">副标题</label>
+                            <input type="text" id="hero_subtitle" name="hero_subtitle" value="{{ config.hero.subtitle }}">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>关于我</h3>
+                        <div class="form-group">
+                            <label for="about_name">姓名 / 昵称</label>
+                            <input type="text" id="about_name" name="about_name" value="{{ config.about.name }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="about_intro">个人简介</label>
+                            <textarea id="about_intro" name="about_intro" rows="6">{{ config.about.intro }}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="about_gear">常用器材（一行一个）</label>
+                            <textarea id="about_gear" name="about_gear" rows="4">{% for g in config.about.gear %}{{ g }}{% if not loop.last %}&#10;{% endif %}{% endfor %}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="about_style">风格标签（逗号分隔）</label>
+                            <input type="text" id="about_style" name="about_style" value="{{ config.about.style_tags | join(', ') }}">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>服务报价</h3>
+                        <div id="pricingTable">
+                            {% for item in config.pricing %}
+                            <div class="pricing-row">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>类型</label>
+                                        <input type="text" name="pricing_type" value="{{ item.type }}">
+                                    </div>
+                                    <div class="form-group form-group-sm">
+                                        <label>价格</label>
+                                        <input type="text" name="pricing_price" value="{{ item.price }}">
+                                    </div>
+                                    <div class="form-group form-group-sm">
+                                        <label>单位</label>
+                                        <input type="text" name="pricing_unit" value="{{ item.unit }}">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>包含项（一行一个）</label>
+                                    <textarea name="pricing_includes" rows="3">{% for inc in item.includes %}{{ inc }}{% if not loop.last %}&#10;{% endif %}{% endfor %}</textarea>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-danger-text remove-pricing-row">删除此项</button>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <button type="button" class="btn btn-text" id="addPricingRow">+ 添加报价项</button>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>社交链接</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="social_weibo">微博</label>
+                                <input type="text" id="social_weibo" name="social_weibo" value="{{ config.social.weibo }}" placeholder="微博链接或ID">
+                            </div>
+                            <div class="form-group">
+                                <label for="social_bilibili">B站</label>
+                                <input type="text" id="social_bilibili" name="social_bilibili" value="{{ config.social.bilibili }}" placeholder="B站链接或ID">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="social_wechat">微信</label>
+                                <input type="text" id="social_wechat" name="social_wechat" value="{{ config.social.wechat }}" placeholder="微信号">
+                            </div>
+                            <div class="form-group">
+                                <label for="social_email">邮箱</label>
+                                <input type="text" id="social_email" name="social_email" value="{{ config.social.email }}" placeholder="邮箱地址">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">保存设置</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}作品列表 - {{ config.hero.title }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>作品展示</h1>
+        <p>Gallery</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            {% for cat in categories %}
+            <a href="/works?category={{ cat }}" class="filter-tag {% if current_category == cat %}active{% endif %}">{{ cat }}</a>
+            {% endfor %}
+        </div>
+
+        {% if albums %}
+        <div class="gallery-grid">
+            {% for album in albums %}
+            <a href="/works/{{ album.id }}" class="gallery-card fade-in">
+                <div class="gallery-card-img">
+                    <img src="/static/photos/thumbs/{{ album.cover }}" alt="{{ album.title }}" loading="lazy">
+                </div>
+                <div class="gallery-card-info">
+                    <h3>{{ album.title }}</h3>
+                    <div class="card-meta">
+                        <span class="card-category">{{ album.category }}</span>
+                        {% if album.date %}<span class="card-date">{{ album.date }}</span>{% endif %}
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>该分类暂无作品</p>
+            <a href="/works" class="btn btn-text">查看全部作品</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

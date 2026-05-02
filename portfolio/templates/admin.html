@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - {{ config.hero.title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <h2>{{ config.hero.title }}</h2>
+                <p>管理后台</p>
+            </div>
+            <nav class="admin-nav">
+                <a href="/admin" class="admin-nav-item active">概览</a>
+                <a href="/admin/albums" class="admin-nav-item">作品管理</a>
+                <a href="/admin/bookings" class="admin-nav-item">预约记录</a>
+                <a href="/admin/settings" class="admin-nav-item">网站设置</a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="/" target="_blank">查看前台</a>
+                <a href="/admin/logout">退出登录</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h1>概览</h1>
+            </header>
+
+            <div class="admin-content">
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">{{ album_count }}</span>
+                        <span class="stat-label">作品集</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">{{ booking_count }}</span>
+                        <span class="stat-label">预约记录</span>
+                    </div>
+                </div>
+
+                <div class="admin-quick-actions">
+                    <a href="/admin/albums/new" class="btn btn-primary">+ 新建作品集</a>
+                    <a href="/admin/bookings" class="btn btn-outline">查看预约</a>
+                    <a href="/admin/settings" class="btn btn-outline">网站设置</a>
+                </div>
+
+                {% if recent_bookings %}
+                <div class="admin-section">
+                    <h3>最近预约</h3>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>称呼</th>
+                                <th>拍摄类型</th>
+                                <th>微信</th>
+                                <th>提交时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in recent_bookings %}
+                            <tr>
+                                <td>{{ b.name }}</td>
+                                <td>{{ b.shoot_type }}</td>
+                                <td>{{ b.wechat }}</td>
+                                <td>{{ b.created_at[:10] }}</td>
+                                <td><a href="/admin/bookings/{{ b.id }}" class="btn btn-sm btn-text">详情</a></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

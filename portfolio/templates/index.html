@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ config.hero.title }} - 首页{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">{{ config.hero.title or "Yuki's Photography" }}</h1>
+        <p class="hero-subtitle">{{ config.hero.subtitle or "专注 Cosplay 摄影 · 捕捉角色的灵魂" }}</p>
+        <div class="hero-actions">
+            <a href="/works" class="btn btn-primary">查看作品</a>
+            <a href="/booking" class="btn btn-outline">预约拍摄</a>
+        </div>
+    </div>
+    <div class="hero-scroll-hint">
+        <span></span>
+    </div>
+</section>
+
+{% if featured %}
+<section class="section section-featured">
+    <div class="container">
+        <h2 class="section-title">精选作品</h2>
+        <p class="section-subtitle">Featured Works</p>
+        <div class="gallery-grid">
+            {% for album in featured %}
+            <a href="/works/{{ album.id }}" class="gallery-card fade-in">
+                <div class="gallery-card-img">
+                    <img src="/static/photos/thumbs/{{ album.cover }}" alt="{{ album.title }}" loading="lazy">
+                </div>
+                <div class="gallery-card-info">
+                    <h3>{{ album.title }}</h3>
+                    <span class="card-category">{{ album.category }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        <div class="section-more">
+            <a href="/works" class="btn btn-text">浏览全部作品 &rarr;</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section section-about-preview">
+    <div class="container container-narrow">
+        <h2 class="section-title">关于我</h2>
+        <p class="section-subtitle">About Me</p>
+        <div class="about-preview">
+            <div class="about-preview-img">
+                <div class="avatar-placeholder">{{ config.about.name[:1] or "Y" }}</div>
+            </div>
+            <div class="about-preview-text">
+                <h3>{{ config.about.name or "Yuki" }}</h3>
+                <p>{{ config.about.intro[:120] if config.about.intro else "热爱 Cosplay 文化的摄影师，专注于二次元角色还原摄影。" }}...</p>
+                <a href="/about" class="btn btn-text">了解更多 &rarr;</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-cta">
+    <div class="container container-narrow text-center">
+        <h2>记录你的热爱</h2>
+        <p>每一次快门的按下，都是对角色的敬意</p>
+        <a href="/booking" class="btn btn-primary">预约拍摄</a>
+    </div>
+</section>
+{% endblock %}

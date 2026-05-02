@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}关于我 - {{ config.hero.title }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>关于我</h1>
+        <p>About Me</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container container-narrow">
+        <div class="about-layout">
+            <div class="about-avatar-col">
+                {% if config.about.avatar %}
+                <img src="/static/photos/covers/{{ config.about.avatar }}" alt="{{ config.about.name }}" class="about-avatar-img">
+                {% else %}
+                <div class="about-avatar-placeholder">
+                    <span>{{ config.about.name[:1] or "Y" }}</span>
+                </div>
+                {% endif %}
+                <h2 class="about-name">{{ config.about.name or "Yuki" }}</h2>
+            </div>
+            <div class="about-text-col">
+                <div class="about-intro">
+                    {{ config.about.intro.replace('\n', '<br>') | safe if config.about.intro else "" }}
+                </div>
+
+                {% if config.about.style_tags %}
+                <div class="about-tags">
+                    <h4>拍摄风格</h4>
+                    <div class="tag-list">
+                        {% for tag in config.about.style_tags %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if config.about.gear %}
+                <div class="about-gear">
+                    <h4>常用器材</h4>
+                    <ul>
+                        {% for item in config.about.gear %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

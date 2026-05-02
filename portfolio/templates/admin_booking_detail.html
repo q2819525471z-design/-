@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预约详情 - 后台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <h2>{{ config.hero.title }}</h2>
+                <p>管理后台</p>
+            </div>
+            <nav class="admin-nav">
+                <a href="/admin" class="admin-nav-item">概览</a>
+                <a href="/admin/albums" class="admin-nav-item">作品管理</a>
+                <a href="/admin/bookings" class="admin-nav-item active">预约记录</a>
+                <a href="/admin/settings" class="admin-nav-item">网站设置</a>
+            </nav>
+            <div class="admin-sidebar-footer">
+                <a href="/" target="_blank">查看前台</a>
+                <a href="/admin/logout">退出登录</a>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h1>预约详情</h1>
+                <a href="/admin/bookings" class="btn btn-outline">&larr; 返回</a>
+            </header>
+
+            <div class="admin-content">
+                <div class="detail-card">
+                    <div class="detail-row">
+                        <span class="detail-label">称呼</span>
+                        <span class="detail-value">{{ booking.name }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">微信</span>
+                        <span class="detail-value">{{ booking.wechat }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">拍摄类型</span>
+                        <span class="detail-value">{{ booking.shoot_type }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">拍摄城市</span>
+                        <span class="detail-value">{{ booking.city or '-' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">预算</span>
+                        <span class="detail-value">{{ booking.budget or '-' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">期望日期</span>
+                        <span class="detail-value">{{ booking.date_desired or '-' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">备注</span>
+                        <span class="detail-value">{{ booking.note or '-' }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">提交时间</span>
+                        <span class="detail-value">{{ booking.created_at }}</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

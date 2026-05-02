@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}预约拍摄 - {{ config.hero.title }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>预约拍摄</h1>
+        <p>Booking</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if success %}
+        <div class="alert alert-success">
+            <p>{{ success }}</p>
+            <a href="/works" class="btn btn-text">浏览作品</a>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="alert alert-error">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <div class="booking-layout">
+            <div class="booking-form-col">
+                <form method="POST" action="/booking" class="booking-form" id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">称呼 <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" value="{{ form_data.name if form_data else '' }}" placeholder="如何称呼您？（必填）" maxlength="20" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wechat">微信 <span class="required">*</span></label>
+                        <input type="text" id="wechat" name="wechat" value="{{ form_data.wechat if form_data else '' }}" placeholder="微信号或手机号（必填）" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="shoot_type">拍摄类型 <span class="required">*</span></label>
+                        <select id="shoot_type" name="shoot_type" required>
+                            <option value="">请选择（必填）</option>
+                            {% for t in shoot_types %}
+                            {% set selected = form_data and form_data.shoot_type == t %}
+                            <option value="{{ t }}" {% if selected %}selected{% endif %}>{{ t }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">拍摄城市</label>
+                        <input type="text" id="city" name="city" value="{{ form_data.city if form_data else '' }}" placeholder="您在哪个城市？">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">预算范围</label>
+                        <select id="budget" name="budget">
+                            <option value="">请选择（可选）</option>
+                            {% for b in budget_options %}
+                            {% set selected = form_data and form_data.budget == b %}
+                            <option value="{{ b }}" {% if selected %}selected{% endif %}>{{ b }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date_desired">期望日期</label>
+                        <input type="date" id="date_desired" name="date_desired" value="{{ form_data.date_desired if form_data else '' }}">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="note">备注</label>
+                        <textarea id="note" name="note" placeholder="角色、风格、场景等补充说明..." maxlength="500" rows="4">{{ form_data.note if form_data else '' }}</textarea>
+                        <span class="form-hint">最多 500 字</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">提交预约</button>
+                </form>
+            </div>
+
+            <div class="booking-info-col">
+                <div class="booking-info-card">
+                    <h3>联系方式</h3>
+                    {% if config.social.wechat %}
+                    <div class="info-item">
+                        <span class="info-label">微信</span>
+                        <span>{{ config.social.wechat }}</span>
+                    </div>
+                    {% endif %}
+                    {% if config.social.email %}
+                    <div class="info-item">
+                        <span class="info-label">邮箱</span>
+                        <span>{{ config.social.email }}</span>
+                    </div>
+                    {% endif %}
+                    {% if config.social.weibo %}
+                    <div class="info-item">
+                        <span class="info-label">微博</span>
+                        <span>{{ config.social.weibo }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="booking-info-card">
+                    <h3>拍摄须知</h3>
+                    <ul>
+                        <li>拍摄时间通常为 2-4 小时</li>
+                        <li>成片交付周期约 7-14 个工作日</li>
+                        <li>外景拍摄请提前确认天气</li>
+                        <li>如需改期请提前 48 小时告知</li>
+                        <li>预约确认后需支付 30% 定金</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

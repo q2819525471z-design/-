@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ config.hero.title }}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% block nav %}
+    <nav class="nav" id="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo">{{ config.hero.title or "Yuki's Photography" }}</a>
+            <ul class="nav-links">
+                <li><a href="/">首页</a></li>
+                <li><a href="/works">作品</a></li>
+                <li><a href="/pricing">报价</a></li>
+                <li><a href="/about">关于</a></li>
+                <li><a href="/booking" class="nav-btn">预约拍摄</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    {% endblock %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <p>&copy; 2026 {{ config.hero.title or "Yuki's Photography" }}. All rights reserved.</p>
+            <div class="footer-social">
+                {% if config.social.weibo %}<a href="{{ config.social.weibo }}" target="_blank" rel="noopener">微博</a>{% endif %}
+                {% if config.social.bilibili %}<a href="{{ config.social.bilibili }}" target="_blank" rel="noopener">B站</a>{% endif %}
+                {% if config.social.email %}<a href="mailto:{{ config.social.email }}">Email</a>{% endif %}
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

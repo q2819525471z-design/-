@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ album.title }} - {{ config.hero.title }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>{{ album.title }}</h1>
+        <div class="detail-meta">
+            <span class="card-category">{{ album.category }}</span>
+            {% if album.date %}<span>{{ album.date }}</span>{% endif %}
+            {% for tag in album.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container container-narrow">
+        {% if album.cover %}
+        <div class="detail-cover">
+            <img src="/static/photos/covers/{{ album.cover }}" alt="{{ album.title }}">
+        </div>
+        {% endif %}
+
+        {% if album.description %}
+        <div class="detail-desc">
+            {{ album.description | replace('\n', '<br>') | safe }}
+        </div>
+        {% endif %}
+
+        {% if album.images %}
+        <div class="gallery-masonry" id="lightboxGallery">
+            {% for img in album.images %}
+            <div class="masonry-item" data-src="/static/photos/works/{{ img.filename }}">
+                <img src="/static/photos/thumbs/{{ img.filename }}" alt="{{ img.title or album.title }}" loading="lazy">
+                {% if img.title %}<span class="masonry-caption">{{ img.title }}</span>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="detail-back">
+            <a href="/works" class="btn btn-text">&larr; 返回作品列表</a>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <span class="lightbox-prev" id="lightboxPrev">&lsaquo;</span>
+    <span class="lightbox-next" id="lightboxNext">&rsaquo;</span>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="">
+</div>
+{% endblock %}

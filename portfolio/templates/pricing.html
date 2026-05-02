@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}服务报价 - {{ config.hero.title }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>服务报价</h1>
+        <p>Pricing</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if config.pricing %}
+        <div class="pricing-grid">
+            {% for item in config.pricing %}
+            <div class="pricing-card fade-in">
+                <div class="pricing-header">
+                    <h3>{{ item.type }}</h3>
+                    <div class="pricing-amount">
+                        <span class="price">&yen;{{ item.price }}</span>
+                        <span class="unit">/ {{ item.unit }}</span>
+                    </div>
+                </div>
+                <ul class="pricing-features">
+                    {% for inc in item.includes %}
+                    <li>{{ inc }}</li>
+                    {% endfor %}
+                </ul>
+                <a href="/booking?type={{ item.type | urlencode }}" class="btn btn-primary btn-block">预约此服务</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>报价信息整理中，请直接联系咨询</p>
+        </div>
+        {% endif %}
+
+        <div class="pricing-note text-center">
+            <p>以上为基础报价，具体价格根据拍摄难度、场景数量、服化道要求等因素调整</p>
+            <p>外景拍摄交通费、影棚租赁费另计</p>
+            <p>所有套餐均支持 2 次免费修改，超出按 ￥30/张 收费</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
